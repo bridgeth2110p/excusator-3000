@@ -7,7 +7,7 @@ import time
 
 import flet as ft
 
-# ---------- Compatibilidad entre versiones de Flet ----------
+
 def crear_borde(ancho, color):
     if hasattr(ft, "Border") and hasattr(ft.Border, "all"):
         return ft.Border.all(ancho, color)
@@ -31,11 +31,7 @@ BotonBase = ft.Button if hasattr(ft, "Button") else ft.ElevatedButton
 CARPETA = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(CARPETA, "assets")
 
-# ---------- Fondos de imagen ----------
-# Pon tus imágenes dentro de la carpeta "assets" (junto a este archivo) con estos nombres:
-#   fondo_inicio.png, fondo_carga.png, fondo_preguntas.png, fondo_resultado.png
-# Si solo tienes UNA imagen, llámala fondo.png y se usará en todas las pantallas.
-# También sirven .jpg, .jpeg y .webp.
+
 def buscar_fondo(pantalla):
     for nombre in (f"fondo_{pantalla}", "fondo"):
         for extension in (".png", ".jpg", ".jpeg", ".webp"):
@@ -44,17 +40,14 @@ def buscar_fondo(pantalla):
     return None
 
 
-# ---------- Colores (cámbialos si tu fondo los hace difíciles de leer) ----------
-# Qué tanto se opaca la imagen de fondo. Las 2 primeras letras son la transparencia:
-# "00" = sin oscurecer, "40" = poquito, "66" = medio, "99" = bastante, "CC" = casi negro
 VELO_FONDO = "#59000000"
 
 # Pantalla de preguntas (las tarjetas)
 ESPACIO_SUPERIOR_PREGUNTAS = 110   # sube o baja todo el contenido (más grande = más abajo)
-ALTO_TARJETA = 140                 # alto de cada cuadrito de opciones (antes 115). Máximo recomendado: 170
+ALTO_TARJETA = 140                 # alto de cada cuadrito de opciones 
 ALTO_PREGUNTAS = 1250              # tamaño de la imagen de fondo: NO lo cambies, o se estira
 
-# Pantalla de resultado (el pergamino): ajusta estos números si el texto no cae bien en tu imagen
+# Pantalla de resultado (el pergamino): ajusta estos números si el texto no cae bien en la imagen
 ESPACIO_SUPERIOR_RESULTADO = 230   # sube o baja el texto (más grande = más abajo)
 ESPACIO_INFERIOR_RESULTADO = 100   # espacio libre al final, para no tapar el borde de abajo
 ALTO_RESULTADO = 1250              # tamaño de la imagen de fondo: NO lo cambies, o se estira
@@ -90,7 +83,7 @@ CREATIVIDAD = [
 ]
 
 # EXCUSAS[motivo][nivel de creatividad] -> lista de excusas
-# Niveles: 0 = Normalita, 1 = Dramática, 2 = Legendaria. Puedes agregar más frases a cualquier lista.
+# Niveles: 0 = Normalita, 1 = Dramática, 2 = Legendaria. 
 EXCUSAS = {
     "Escuela": [
         ["Se me descompuso la alarma y mi mamá salió temprano, no tuve cómo despertar a tiempo.",
@@ -288,7 +281,7 @@ LOGROS = [
 
 
 def etiqueta(valor, textos):
-    """textos = (bajo, medio, alto)"""
+    
     if valor < 40:
         return textos[0]
     if valor < 70:
@@ -297,12 +290,7 @@ def etiqueta(valor, textos):
 
 
 def calcular_riesgo(minutos, estrictez, veces):
-    """Calcula el índice de sospecha (0 a 100) sumando tres factores.
-
-    - Retraso:  0.5 puntos por minuto, máximo 40
-    - Estrictez de la persona (1 a 10): 3 puntos por nivel, máximo 30
-    - Excusas previas con esa persona: 6 puntos por vez, máximo 30
-    """
+   
     pts_retraso = min(40, minutos * 0.5)
     pts_estrictez = estrictez * 3
     pts_veces = min(30, veces * 6)
@@ -322,7 +310,7 @@ def veredicto_riesgo(indice):
 
 
 def numero(valor):
-    """Formatea un número con un decimal como máximo (30.0 se muestra como 30)."""
+   
     return f"{round(valor, 1):g}"
 
 
@@ -358,7 +346,7 @@ def main(page: ft.Page):
         "destinatario": "",
         "drama": 0,        # nivel de drama de 0 a 100 (lo controla el slider)
         "ultima": "",      # última excusa generada, para no repetirla dos veces seguidas
-        "calc_minutos": "",    # lo que escribiste en la calculadora de riesgo
+        "calc_minutos": "",   
         "calc_estrictez": 5,
         "calc_veces": "",
     }
@@ -373,7 +361,7 @@ def main(page: ft.Page):
         return max(int(page.height or 800), 700)
 
     def mostrar(contenido, pantalla, alto=760, velo=True, con_imagen=True):
-        """Dibuja una pantalla: imagen de fondo (si existe) + contenido encima."""
+        
         capas = []
         ruta_fondo = buscar_fondo(pantalla) if con_imagen else None
         if ruta_fondo:
@@ -392,14 +380,14 @@ def main(page: ft.Page):
         raiz.content = ft.Stack(capas, height=alto)
         page.update()
 
-    # ---------- Pantalla inicial (sin emojis) ----------
+    # ---------- Pantalla inicial 
     def pantalla_inicio(e=None):
         estado["motivo"] = None
         estado["cred"] = None
         estado["creat"] = None
         raiz.bgcolor = FONDO
 
-        # El título ya viene en tu imagen de fondo, así que aquí solo van el botón y el lema
+        # El título ya viene en la imagen de fondo, así que aquí solo van el botón y el lema
         boton_empezar = crear_boton("VAMOS A EMPEZAR CON LA EXCUTRAVESURA DEL DÍA",
                                     pantalla_preguntas, color="#5e1e9e", alto=80, tamano=22)
 
@@ -458,7 +446,7 @@ def main(page: ft.Page):
             )
 
         def seccion(titulo, opciones, clave):
-            # Las tarjetas se acomodan en filas de 3 (6 opciones = 3 arriba y 3 abajo)
+       
             todas = list(enumerate(opciones))
             filas = []
             for inicio in range(0, len(todas), 3):
@@ -668,7 +656,7 @@ def main(page: ft.Page):
         )
         mostrar(contenido, "calculadora_resultado", alto=900, con_imagen=False)
 
-    # ---------- Pantalla de carga (sin emojis) ----------
+    # ---------- Pantalla de carga  ----------
     def pantalla_carga(e=None):
         texto_paso = ft.Text(PASOS_CARGA[0], size=26, color=LILA, text_align=ft.TextAlign.CENTER)
 
